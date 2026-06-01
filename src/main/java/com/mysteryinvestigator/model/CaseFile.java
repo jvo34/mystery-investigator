@@ -18,7 +18,7 @@ public class CaseFile {
     private final String trueCulpritId;
     private final List<String> redHerringClueIds;
 
-    public CaseFile(
+    public record CaseData(
             String title,
             String victim,
             CrimeType crimeType,
@@ -30,16 +30,26 @@ public class CaseFile {
             String trueCulpritId,
             List<String> redHerringClueIds
     ) {
-        this.title = title;
-        this.victim = victim;
-        this.crimeType = crimeType;
-        this.crimeLocation = crimeLocation;
-        this.suspects = List.copyOf(suspects);
-        this.clues = List.copyOf(clues);
-        this.locations = List.copyOf(locations);
-        this.timeline = List.copyOf(timeline);
-        this.trueCulpritId = trueCulpritId;
-        this.redHerringClueIds = List.copyOf(redHerringClueIds);
+        public CaseData {
+            suspects = suspects == null ? List.of() : List.copyOf(suspects);
+            clues = clues == null ? List.of() : List.copyOf(clues);
+            locations = locations == null ? List.of() : List.copyOf(locations);
+            timeline = timeline == null ? List.of() : List.copyOf(timeline);
+            redHerringClueIds = redHerringClueIds == null ? List.of() : List.copyOf(redHerringClueIds);
+        }
+    }
+
+    public CaseFile(CaseData caseData) {
+        this.title = caseData.title();
+        this.victim = caseData.victim();
+        this.crimeType = caseData.crimeType();
+        this.crimeLocation = caseData.crimeLocation();
+        this.suspects = caseData.suspects();
+        this.clues = caseData.clues();
+        this.locations = caseData.locations();
+        this.timeline = caseData.timeline();
+        this.trueCulpritId = caseData.trueCulpritId();
+        this.redHerringClueIds = caseData.redHerringClueIds();
     }
 
     public String getTitle() {

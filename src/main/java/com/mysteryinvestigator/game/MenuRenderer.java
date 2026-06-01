@@ -15,7 +15,7 @@ public class MenuRenderer {
 
     public void renderTitle() {
         consoleUtils.printDivider();
-        consoleUtils.printLine(TextFormatter.titleScreen());
+        consoleUtils.printLine(TextFormatter.TITLE_SCREEN);
         consoleUtils.printDivider();
     }
 

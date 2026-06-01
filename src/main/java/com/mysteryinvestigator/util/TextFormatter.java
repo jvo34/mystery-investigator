@@ -20,11 +20,7 @@ import java.util.stream.Collectors;
  */
 public final class TextFormatter {
 
-    private TextFormatter() {
-    }
-
-    public static String titleScreen() {
-        return """
+    public static final String TITLE_SCREEN = """
                  __  __           _                   _____                      _   _             _             
                 |  \\/  |         | |                 |_   _|                    | | (_)           | |            
                 | \\  / |_   _ ___| |_ ___ _ __ _   _   | |  _ ____   _____  ___| |_ _  __ _  __ _| |_ ___  _ __ 
@@ -34,6 +30,8 @@ public final class TextFormatter {
                          __/ |                   __/ |                                   __/ |                    
                         |___/                   |___/                                   |___/                     
                 """;
+
+    private TextFormatter() {
     }
 
     public static String formatCaseSummary(CaseFile caseFile, Difficulty difficulty) {
@@ -109,47 +107,69 @@ public final class TextFormatter {
         StringBuilder builder = new StringBuilder();
         builder.append("=== EVIDENCE NOTEBOOK ===").append(System.lineSeparator()).append(System.lineSeparator());
 
+        appendDiscoveredCluesSection(builder, gameState, caseFile);
+        appendInterviewNotesSection(builder, gameState, caseFile);
+        appendTimelineSection(builder, caseFile);
+        appendSuspicionSection(builder, rankedSuspects);
+
+        return builder.toString();
+    }
+
+    private static void appendDiscoveredCluesSection(StringBuilder builder, GameState gameState, CaseFile caseFile) {
         builder.append("Discovered Clues:").append(System.lineSeparator());
         if (gameState.getDiscoveredClueIds().isEmpty()) {
             builder.append("- None yet").append(System.lineSeparator());
-        } else {
-            for (String clueId : gameState.getDiscoveredClueIds()) {
-                caseFile.findClueById(clueId).ifPresent(clue -> {
-                    builder.append("- ").append(clue.getId()).append(" ").append(clue.getName())
-                            .append(" [").append(clue.getImportanceLevel()).append("]")
-                            .append(clue.isRedHerring() ? " {red herring}" : "")
-                            .append(System.lineSeparator());
-                });
-            }
+            return;
         }
 
+        for (String clueId : gameState.getDiscoveredClueIds()) {
+            Clue clue = caseFile.findClueById(clueId).orElse(null);
+            if (clue != null) {
+                builder.append("- ").append(clue.getId()).append(" ").append(clue.getName())
+                        .append(" [").append(clue.getImportanceLevel()).append("]")
+                        .append(clue.isRedHerring() ? " {red herring}" : "")
+                        .append(System.lineSeparator());
+            }
+        }
+    }
+
+    private static void appendInterviewNotesSection(StringBuilder builder, GameState gameState, CaseFile caseFile) {
         builder.append(System.lineSeparator()).append("Interview Notes:").append(System.lineSeparator());
         if (gameState.getInterviewNotes().isEmpty()) {
             builder.append("- No interview notes recorded.").append(System.lineSeparator());
-        } else {
-            for (Map.Entry<String, List<String>> entry : gameState.getInterviewNotes().entrySet()) {
-                String suspectName = caseFile.findSuspectById(entry.getKey())
-                        .map(Suspect::getName)
-                        .orElse(entry.getKey());
-                builder.append("- ").append(suspectName).append(System.lineSeparator());
-                List<String> notes = entry.getValue();
-                int start = Math.max(0, notes.size() - 3);
-                for (int i = start; i < notes.size(); i++) {
-                    builder.append("    * ").append(notes.get(i)).append(System.lineSeparator());
-                }
-            }
+            return;
         }
 
+        for (Map.Entry<String, List<String>> entry : gameState.getInterviewNotes().entrySet()) {
+            String suspectName = caseFile.findSuspectById(entry.getKey())
+                    .map(Suspect::getName)
+                    .orElse(entry.getKey());
+            builder.append("- ").append(suspectName).append(System.lineSeparator());
+            appendRecentNotes(builder, entry.getValue());
+        }
+    }
+
+    private static void appendRecentNotes(StringBuilder builder, List<String> notes) {
+        int start = Math.max(0, notes.size() - 3);
+        for (int i = start; i < notes.size(); i++) {
+            builder.append("    * ").append(notes.get(i)).append(System.lineSeparator());
+        }
+    }
+
+    private static void appendTimelineSection(StringBuilder builder, CaseFile caseFile) {
         builder.append(System.lineSeparator()).append("Timeline:").append(System.lineSeparator());
         for (TimelineEvent event : caseFile.getTimeline()) {
             builder.append("- ").append(event.getTime()).append(" | ").append(event.getDescription())
                     .append(System.lineSeparator());
         }
+    }
 
+    private static void appendSuspicionSection(StringBuilder builder, List<Suspect> rankedSuspects) {
         builder.append(System.lineSeparator()).append("Suspicion Ranking:").append(System.lineSeparator());
         List<Suspect> sorted = rankedSuspects.stream()
                 .sorted(Comparator.comparingDouble(Suspect::getSuspicionScore).reversed())
                 .toList();
+
         int rank = 1;
         for (Suspect suspect : sorted) {
             builder.append(rank)
@@ -161,8 +181,6 @@ public final class TextFormatter {
                     .append(System.lineSeparator());
             rank++;
         }
-
-        return builder.toString();
     }
 
     public static String formatLocationChoices(List<Location> locations) {

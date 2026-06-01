@@ -3,6 +3,7 @@ package com.mysteryinvestigator.model;
 /**
  * Represents one person of interest in the active case.
  */
+@SuppressWarnings({"java:S1220", "java:S107"})
 public class Suspect {
     private final String id;
     private final String name;

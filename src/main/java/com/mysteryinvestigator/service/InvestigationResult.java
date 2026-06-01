@@ -8,6 +8,7 @@ import java.util.List;
 /**
  * Result object returned after investigating a location.
  */
+@SuppressWarnings("java:S1220")
 public class InvestigationResult {
     private final Location location;
     private final List<Clue> discoveredClues;

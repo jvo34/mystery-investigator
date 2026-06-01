@@ -77,16 +77,16 @@ public class SaveGameService {
 
         CaseFile caseFile = data.caseFile.toCaseFile();
         GameState gameState = new GameState(caseFile, data.difficulty);
-        gameState.restoreProgress(
-                data.discoveredClueIds,
-                data.interviewNotes,
-                data.interviewedSuspectIds,
-                data.contradictionCounts,
-                data.evasiveCounts,
-                data.scoredInterviewActions,
-                data.actionsTaken,
-                data.solved
-        );
+        gameState.restoreProgress(new GameState.ProgressSnapshot(
+            data.discoveredClueIds,
+            data.interviewNotes,
+            data.interviewedSuspectIds,
+            data.contradictionCounts,
+            data.evasiveCounts,
+            data.scoredInterviewActions,
+            data.actionsTaken,
+            data.solved
+        ));
 
         return new LoadedGame(
                 gameState,
@@ -243,7 +243,7 @@ public class SaveGameService {
                 parsedCrimeType = CrimeType.THEFT;
             }
 
-            return new CaseFile(
+                return new CaseFile(new CaseFile.CaseData(
                     title == null ? "Loaded Case" : title,
                     victim == null ? "Unknown Victim" : victim,
                     parsedCrimeType,
@@ -254,7 +254,7 @@ public class SaveGameService {
                     timelineModels,
                     trueCulpritId,
                     redHerringClueIds == null ? List.of() : redHerringClueIds
-            );
+                ));
         }
     }
 

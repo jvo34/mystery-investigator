@@ -27,6 +27,18 @@ public class GameState {
     private int actionsTaken;
     private boolean solved;
 
+        public record ProgressSnapshot(
+            Set<String> discoveredClueIds,
+            Map<String, List<String>> interviewNotes,
+            Set<String> interviewedSuspectIds,
+            Map<String, Integer> contradictionCounts,
+            Map<String, Integer> evasiveCounts,
+            Set<String> scoredInterviewActions,
+            int actionsTaken,
+            boolean solved
+        ) {
+        }
+
     public GameState(CaseFile caseFile, Difficulty difficulty) {
         this.caseFile = caseFile;
         this.difficulty = difficulty;
@@ -137,24 +149,21 @@ public class GameState {
         this.solved = solved;
     }
 
-    public void restoreProgress(
-            Set<String> discoveredClueIds,
-            Map<String, List<String>> interviewNotes,
-            Set<String> interviewedSuspectIds,
-            Map<String, Integer> contradictionCounts,
-            Map<String, Integer> evasiveCounts,
-            Set<String> scoredInterviewActions,
-            int actionsTaken,
-            boolean solved
-    ) {
+    public void restoreProgress(ProgressSnapshot snapshot) {
+        if (snapshot == null) {
+            setActionsTaken(0);
+            setSolved(false);
+            return;
+        }
+
         this.discoveredClueIds.clear();
-        if (discoveredClueIds != null) {
-            this.discoveredClueIds.addAll(discoveredClueIds);
+        if (snapshot.discoveredClueIds() != null) {
+            this.discoveredClueIds.addAll(snapshot.discoveredClueIds());
         }
 
         this.interviewNotes.clear();
-        if (interviewNotes != null) {
-            for (Map.Entry<String, List<String>> entry : interviewNotes.entrySet()) {
+        if (snapshot.interviewNotes() != null) {
+            for (Map.Entry<String, List<String>> entry : snapshot.interviewNotes().entrySet()) {
                 if (entry.getKey() == null || entry.getValue() == null) {
                     continue;
                 }
@@ -163,26 +172,26 @@ public class GameState {
         }
 
         this.interviewedSuspectIds.clear();
-        if (interviewedSuspectIds != null) {
-            this.interviewedSuspectIds.addAll(interviewedSuspectIds);
+        if (snapshot.interviewedSuspectIds() != null) {
+            this.interviewedSuspectIds.addAll(snapshot.interviewedSuspectIds());
         }
 
         this.contradictionCounts.clear();
-        if (contradictionCounts != null) {
-            this.contradictionCounts.putAll(contradictionCounts);
+        if (snapshot.contradictionCounts() != null) {
+            this.contradictionCounts.putAll(snapshot.contradictionCounts());
         }
 
         this.evasiveCounts.clear();
-        if (evasiveCounts != null) {
-            this.evasiveCounts.putAll(evasiveCounts);
+        if (snapshot.evasiveCounts() != null) {
+            this.evasiveCounts.putAll(snapshot.evasiveCounts());
         }
 
         this.scoredInterviewActions.clear();
-        if (scoredInterviewActions != null) {
-            this.scoredInterviewActions.addAll(scoredInterviewActions);
+        if (snapshot.scoredInterviewActions() != null) {
+            this.scoredInterviewActions.addAll(snapshot.scoredInterviewActions());
         }
 
-        setActionsTaken(actionsTaken);
-        setSolved(solved);
+        setActionsTaken(snapshot.actionsTaken());
+        setSolved(snapshot.solved());
     }
 }

@@ -60,15 +60,10 @@ public class DeductionEngine {
 
         for (String clueId : gameState.getDiscoveredClueIds()) {
             Clue clue = gameState.getCaseFile().findClueById(clueId).orElse(null);
-            if (clue == null) {
-                continue;
+            if (clue != null && suspectId.equals(clue.getRelatedSuspectId())) {
+                double weight = clue.getImportanceLevel().getWeight();
+                contribution += clue.isRedHerring() ? weight * 0.9 : weight * 3.1;
             }
-            if (!suspectId.equals(clue.getRelatedSuspectId())) {
-                continue;
-            }
-
-            double weight = clue.getImportanceLevel().getWeight();
-            contribution += clue.isRedHerring() ? weight * 0.9 : weight * 3.1;
         }
 
         return contribution;

@@ -98,18 +98,18 @@ public class LocalCaseGenerator implements CaseGenerator {
                 .map(Clue::getId)
                 .toList();
 
-        return new CaseFile(
-                finalTitle,
-                baseCase.getVictim(),
-                baseCase.getCrimeType(),
-                baseCase.getCrimeLocation(),
-                suspects,
-                clues,
-                locations,
-                baseCase.getTimeline(),
-                baseCase.getTrueCulpritId(),
-                redHerringClues
-        );
+        return new CaseFile(new CaseFile.CaseData(
+            finalTitle,
+            baseCase.getVictim(),
+            baseCase.getCrimeType(),
+            baseCase.getCrimeLocation(),
+            suspects,
+            clues,
+            locations,
+            baseCase.getTimeline(),
+            baseCase.getTrueCulpritId(),
+            redHerringClues
+        ));
     }
 
     private boolean shouldInjectProceduralRedHerring(Difficulty difficulty) {

@@ -3,6 +3,7 @@ package com.mysteryinvestigator.model;
 /**
  * A discoverable evidence item tied to a suspect or narrative beat.
  */
+@SuppressWarnings({"java:S1220", "java:S107"})
 public class Clue {
     private final String id;
     private final String name;

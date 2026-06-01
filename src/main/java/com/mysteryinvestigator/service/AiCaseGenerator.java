@@ -239,18 +239,18 @@ public class AiCaseGenerator implements CaseGenerator {
 
         List<String> redHerringIds = clueBuildResult.clues().stream().filter(Clue::isRedHerring).map(Clue::getId).toList();
 
-        return new CaseFile(
-                safe(payload.caseTitle, "AI Generated Mystery"),
-                safe(payload.victim, "Unknown Victim"),
-                parseCrimeType(payload.crimeType),
-                safe(payload.crimeLocation, "Unknown Crime Location"),
-                suspects,
-                clueBuildResult.clues(),
-                locations,
-                timeline,
-                culpritId,
-                redHerringIds
-        );
+        return new CaseFile(new CaseFile.CaseData(
+            safe(payload.caseTitle, "AI Generated Mystery"),
+            safe(payload.victim, "Unknown Victim"),
+            parseCrimeType(payload.crimeType),
+            safe(payload.crimeLocation, "Unknown Crime Location"),
+            suspects,
+            clueBuildResult.clues(),
+            locations,
+            timeline,
+            culpritId,
+            redHerringIds
+        ));
     }
 
     private void validatePayload(AiCasePayload payload, Difficulty difficulty) {

@@ -3,6 +3,7 @@ package com.mysteryinvestigator.service;
 /**
  * Outcome payload for the accusation flow.
  */
+@SuppressWarnings("java:S1220")
 public class AccusationResult {
     private final boolean correct;
     private final String outcomeMessage;

@@ -3,6 +3,7 @@ package com.mysteryinvestigator.model;
 /**
  * Captures one completed suspect interview interaction.
  */
+@SuppressWarnings("java:S1220")
 public class Interview {
     private final String suspectId;
     private final String generalStatement;

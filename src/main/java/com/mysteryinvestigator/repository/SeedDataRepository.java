@@ -20,6 +20,19 @@ public class SeedDataRepository {
     public static final String TEMPLATE_MANOR_POISONING = "manor_poisoning";
     public static final String TEMPLATE_HARBOR_SABOTAGE = "harbor_sabotage";
 
+        private static final String LOCATION_CRIME_SCENE = "Crime Scene";
+        private static final String LOCATION_GALLERY_STORAGE_ROOM = "Gallery Storage Room";
+        private static final String LOCATION_VICTIMS_OFFICE = "Victim's Office";
+        private static final String LOCATION_REAR_ALLEYWAY = "Rear Alleyway";
+        private static final String LOCATION_DINING_HALL = "Dining Hall";
+        private static final String LOCATION_STUDY = "Study";
+        private static final String LOCATION_SERVANTS_QUARTERS = "Servants' Quarters";
+        private static final String LOCATION_CONTROL_TOWER = "Control Tower";
+        private static final String LOCATION_BROKER_OFFICE = "Broker Office";
+        private static final String LOCATION_FUEL_DEPOT = "Fuel Depot";
+        private static final String LOCATION_DRY_DOCK = "Dry Dock";
+        private static final String UNLOCK_INTERVIEW_S4 = "interview:S4";
+
     public List<String> getTemplateIds() {
         return List.of(
                 TEMPLATE_GALLERY_THEFT,
@@ -156,7 +169,7 @@ public class SeedDataRepository {
                             "C1",
                             "Torn Leather Glove",
                             "A glove fragment with luxury stitching and trace lacquer.",
-                            "Crime Scene",
+                            LOCATION_CRIME_SCENE,
                             "S3",
                             ClueImportance.HIGH,
                             false,
@@ -166,7 +179,7 @@ public class SeedDataRepository {
                             "C2",
                             "Camera Maintenance Log",
                             "A signed maintenance override report from security.",
-                            "Gallery Storage Room",
+                            LOCATION_GALLERY_STORAGE_ROOM,
                             "S2",
                             ClueImportance.MEDIUM,
                             false,
@@ -176,7 +189,7 @@ public class SeedDataRepository {
                             "C3",
                             "Hidden Auction Receipt",
                             "A receipt for a discreet pre-sale linked to Victor's shell company.",
-                            "Victim's Office",
+                            LOCATION_VICTIMS_OFFICE,
                             "S3",
                             ClueImportance.CRITICAL,
                             false,
@@ -186,7 +199,7 @@ public class SeedDataRepository {
                             "C6",
                             "Security Badge Fragment",
                             "A snapped visitor badge with Victor's initials scratched inside.",
-                            "Crime Scene",
+                            LOCATION_CRIME_SCENE,
                             "S3",
                             ClueImportance.HIGH,
                             false,
@@ -196,7 +209,7 @@ public class SeedDataRepository {
                             "C7",
                             "Threatening Note",
                             "An unsigned note demanding Helena cancel a private acquisition.",
-                            "Victim's Office",
+                            LOCATION_VICTIMS_OFFICE,
                             "S1",
                             ClueImportance.MEDIUM,
                             false,
@@ -206,7 +219,7 @@ public class SeedDataRepository {
                             "C8",
                             "Valet Parking Ticket",
                             "A ticket timestamped 10:35 PM, contradicting an early departure claim.",
-                            "Gallery Storage Room",
+                            LOCATION_GALLERY_STORAGE_ROOM,
                             "S3",
                             ClueImportance.CRITICAL,
                             false,
@@ -220,7 +233,7 @@ public class SeedDataRepository {
                         "C1",
                         "Torn Leather Glove",
                         "A glove fragment with luxury stitching and trace lacquer.",
-                        "Crime Scene",
+                        LOCATION_CRIME_SCENE,
                         "S3",
                         ClueImportance.HIGH,
                         false,
@@ -230,7 +243,7 @@ public class SeedDataRepository {
                         "C2",
                         "Deactivated Camera Log",
                         "A camera feed was disabled at 10:03 PM using a master keycard.",
-                        "Gallery Storage Room",
+                        LOCATION_GALLERY_STORAGE_ROOM,
                         "S2",
                         ClueImportance.MEDIUM,
                         true,
@@ -240,17 +253,17 @@ public class SeedDataRepository {
                         "C3",
                         "Hidden Auction Receipt",
                         "A receipt for a discreet pre-sale linked to Victor's shell company.",
-                        "Victim's Office",
+                        LOCATION_VICTIMS_OFFICE,
                         "S3",
                         ClueImportance.CRITICAL,
                         false,
-                        "interview:S4"
+                        UNLOCK_INTERVIEW_S4
                 ),
                 new Clue(
                         "C4",
                         "Muddy Footprint",
                         "A partial print with paint dust found near a side entrance.",
-                        "Gallery Storage Room",
+                        LOCATION_GALLERY_STORAGE_ROOM,
                         "S1",
                         ClueImportance.LOW,
                         true,
@@ -260,7 +273,7 @@ public class SeedDataRepository {
                         "C5",
                         "Broken Pocket Watch",
                         "A cracked watch stopped at 10:11 PM with Elise's initials engraved.",
-                        "Gallery Storage Room",
+                        LOCATION_GALLERY_STORAGE_ROOM,
                         "S4",
                         ClueImportance.MEDIUM,
                         true,
@@ -270,7 +283,7 @@ public class SeedDataRepository {
                         "C6",
                         "Security Badge Fragment",
                         "A snapped visitor badge with Victor's initials scratched inside.",
-                        "Crime Scene",
+                        LOCATION_CRIME_SCENE,
                         "S3",
                         ClueImportance.HIGH,
                         false,
@@ -280,7 +293,7 @@ public class SeedDataRepository {
                         "C7",
                         "Threatening Note",
                         "An unsigned note demanding Helena cancel a private acquisition.",
-                        "Victim's Office",
+                        LOCATION_VICTIMS_OFFICE,
                         "S1",
                         ClueImportance.MEDIUM,
                         false,
@@ -290,7 +303,7 @@ public class SeedDataRepository {
                         "C8",
                         "Valet Parking Ticket",
                         "A ticket timestamped 10:35 PM, contradicting an early departure claim.",
-                        "Gallery Storage Room",
+                        LOCATION_GALLERY_STORAGE_ROOM,
                         "S3",
                         ClueImportance.CRITICAL,
                         false,
@@ -303,7 +316,7 @@ public class SeedDataRepository {
                     "C9",
                     "Anonymous Voice Recorder",
                     "A recorder with a disguised voice offering payment for blackout access.",
-                    "Rear Alleyway",
+                    LOCATION_REAR_ALLEYWAY,
                     "S5",
                     ClueImportance.MEDIUM,
                     true,
@@ -313,7 +326,7 @@ public class SeedDataRepository {
                     "C10",
                     "Solvent-Stained Cloth",
                     "A cleaning cloth with solvent matching the stolen display case.",
-                    "Rear Alleyway",
+                    LOCATION_REAR_ALLEYWAY,
                     "S3",
                     ClueImportance.HIGH,
                     false,
@@ -326,17 +339,17 @@ public class SeedDataRepository {
     public List<Location> buildLocations(Difficulty difficulty) {
         List<Location> locations = new ArrayList<>(List.of(
                 new Location(
-                        "Crime Scene",
+                        LOCATION_CRIME_SCENE,
                         "Main exhibition hall where the display case was breached.",
                         List.of("C1", "C6")
                 ),
                 new Location(
-                        "Victim's Office",
+                        LOCATION_VICTIMS_OFFICE,
                         "A private office overlooking the gallery floor.",
                         List.of("C3", "C7")
                 ),
                 new Location(
-                        "Gallery Storage Room",
+                        LOCATION_GALLERY_STORAGE_ROOM,
                         "A cramped room of crates, tools, and archived display parts.",
                         List.of("C2", "C4", "C5", "C8")
                 )
@@ -344,7 +357,7 @@ public class SeedDataRepository {
 
         if (difficulty == Difficulty.HARD) {
             locations.add(new Location(
-                    "Rear Alleyway",
+                    LOCATION_REAR_ALLEYWAY,
                     "A narrow service lane behind the loading dock.",
                     List.of("C9", "C10")
             ));
@@ -376,7 +389,7 @@ public class SeedDataRepository {
         List<TimelineEvent> timeline = buildTimeline(difficulty);
         List<String> redHerrings = clues.stream().filter(Clue::isRedHerring).map(Clue::getId).toList();
 
-        return new CaseFile(
+                return new CaseFile(new CaseFile.CaseData(
                 getCaseTitle(),
                 getVictim(),
                 getCrimeType(),
@@ -387,7 +400,7 @@ public class SeedDataRepository {
                 timeline,
                 getTrueCulpritId(),
                 redHerrings
-        );
+                ));
     }
 
     private CaseFile buildManorPoisoningCase(Difficulty difficulty) {
@@ -484,35 +497,35 @@ public class SeedDataRepository {
         List<Clue> clues;
         if (difficulty == Difficulty.EASY) {
             clues = new ArrayList<>(List.of(
-                    new Clue("C1", "Poisoned Decanter", "Traces of bitter extract line the crystal decanter.", "Dining Hall", "S3", ClueImportance.HIGH, false, null),
-                    new Clue("C2", "Medical Ledger", "Dosage timings were altered after evening rounds.", "Study", "S2", ClueImportance.MEDIUM, false, null),
-                    new Clue("C3", "Butler Passkey", "A master passkey was used to access the locked cabinet.", "Servants' Quarters", "S3", ClueImportance.HIGH, false, null),
-                    new Clue("C4", "Inheritance Contract", "A marked contract reveals urgent payout pressure.", "Study", "S1", ClueImportance.MEDIUM, false, null),
-                    new Clue("C5", "Burned Betting Slips", "Half-burned slips tie Felix to a high-interest lender.", "Servants' Quarters", "S3", ClueImportance.CRITICAL, false, null),
-                    new Clue("C6", "Late-night Call Log", "A deleted call to a debt collector occurred after the poisoning.", "Study", "S3", ClueImportance.CRITICAL, false, null)
+                                        new Clue("C1", "Poisoned Decanter", "Traces of bitter extract line the crystal decanter.", LOCATION_DINING_HALL, "S3", ClueImportance.HIGH, false, null),
+                                        new Clue("C2", "Medical Ledger", "Dosage timings were altered after evening rounds.", LOCATION_STUDY, "S2", ClueImportance.MEDIUM, false, null),
+                                        new Clue("C3", "Butler Passkey", "A master passkey was used to access the locked cabinet.", LOCATION_SERVANTS_QUARTERS, "S3", ClueImportance.HIGH, false, null),
+                                        new Clue("C4", "Inheritance Contract", "A marked contract reveals urgent payout pressure.", LOCATION_STUDY, "S1", ClueImportance.MEDIUM, false, null),
+                                        new Clue("C5", "Burned Betting Slips", "Half-burned slips tie Felix to a high-interest lender.", LOCATION_SERVANTS_QUARTERS, "S3", ClueImportance.CRITICAL, false, null),
+                                        new Clue("C6", "Late-night Call Log", "A deleted call to a debt collector occurred after the poisoning.", LOCATION_STUDY, "S3", ClueImportance.CRITICAL, false, null)
             ));
         } else {
             clues = new ArrayList<>(List.of(
-                    new Clue("C1", "Poisoned Decanter", "Traces of bitter extract line the crystal decanter.", "Dining Hall", "S3", ClueImportance.HIGH, false, null),
-                    new Clue("C2", "Medical Ledger", "Dosage timings were altered after evening rounds.", "Study", "S2", ClueImportance.MEDIUM, true, null),
-                    new Clue("C3", "Butler Passkey", "A master passkey was used to access the locked cabinet.", "Servants' Quarters", "S3", ClueImportance.HIGH, false, null),
+                                        new Clue("C1", "Poisoned Decanter", "Traces of bitter extract line the crystal decanter.", LOCATION_DINING_HALL, "S3", ClueImportance.HIGH, false, null),
+                                        new Clue("C2", "Medical Ledger", "Dosage timings were altered after evening rounds.", LOCATION_STUDY, "S2", ClueImportance.MEDIUM, true, null),
+                                        new Clue("C3", "Butler Passkey", "A master passkey was used to access the locked cabinet.", LOCATION_SERVANTS_QUARTERS, "S3", ClueImportance.HIGH, false, null),
                     new Clue("C4", "Kitchen Ash Sample", "Charcoal residue suggests a recipe card was destroyed.", "Kitchen", "S4", ClueImportance.LOW, true, null),
-                    new Clue("C5", "Inheritance Contract", "A marked contract reveals urgent payout pressure.", "Study", "S1", ClueImportance.MEDIUM, false, null),
-                    new Clue("C6", "Burned Betting Slips", "Half-burned slips tie Felix to a high-interest lender.", "Servants' Quarters", "S3", ClueImportance.CRITICAL, false, "interview:S2"),
+                                        new Clue("C5", "Inheritance Contract", "A marked contract reveals urgent payout pressure.", LOCATION_STUDY, "S1", ClueImportance.MEDIUM, false, null),
+                                        new Clue("C6", "Burned Betting Slips", "Half-burned slips tie Felix to a high-interest lender.", LOCATION_SERVANTS_QUARTERS, "S3", ClueImportance.CRITICAL, false, "interview:S2"),
                     new Clue("C7", "Garden Footprint", "A mud trail from the garden misleads toward kitchen staff.", "Garden Veranda", "S4", ClueImportance.LOW, true, null),
-                    new Clue("C8", "Late-night Call Log", "A deleted call to a debt collector occurred after the poisoning.", "Study", "S3", ClueImportance.CRITICAL, false, "clue:C3")
+                                        new Clue("C8", "Late-night Call Log", "A deleted call to a debt collector occurred after the poisoning.", LOCATION_STUDY, "S3", ClueImportance.CRITICAL, false, "clue:C3")
             ));
 
             if (difficulty == Difficulty.HARD) {
                 clues.add(new Clue("C9", "Spare Gloves", "Accounting-room gloves carry no toxin despite rumor.", "Annex Office", "S5", ClueImportance.MEDIUM, true, null));
-                clues.add(new Clue("C10", "Vial Cap Fragment", "A cap fragment matches the poison carrier hidden in linen bins.", "Servants' Quarters", "S3", ClueImportance.HIGH, false, "interview:S4"));
+                                clues.add(new Clue("C10", "Vial Cap Fragment", "A cap fragment matches the poison carrier hidden in linen bins.", LOCATION_SERVANTS_QUARTERS, "S3", ClueImportance.HIGH, false, UNLOCK_INTERVIEW_S4));
             }
         }
 
         List<Location> locations = new ArrayList<>(List.of(
-                new Location("Dining Hall", "Lavish room where dinner and toasts concluded.", List.of("C1")),
-                new Location("Study", "Private office with legal papers and medicine logs.", List.of("C2", "C5", "C8")),
-                new Location("Servants' Quarters", "Narrow back corridor and inventory cupboards.", List.of("C3", "C6"))
+                                new Location(LOCATION_DINING_HALL, "Lavish room where dinner and toasts concluded.", List.of("C1")),
+                                new Location(LOCATION_STUDY, "Private office with legal papers and medicine logs.", List.of("C2", "C5", "C8")),
+                                new Location(LOCATION_SERVANTS_QUARTERS, "Narrow back corridor and inventory cupboards.", List.of("C3", "C6"))
         ));
         if (difficulty != Difficulty.EASY) {
             locations.add(new Location("Kitchen", "Workstation with ovens, spice racks, and ash bins.", List.of("C4", "C7")));
@@ -534,7 +547,7 @@ public class SeedDataRepository {
             timeline.add(new TimelineEvent("22:16", "Annex office window is found open despite storm conditions.", "S5"));
         }
 
-        return createCaseFile(
+        return createCaseFile(new CaseTemplateData(
                 "The Crimson Manor Poisoning",
                 "Lord Bennett Ashford",
                 CrimeType.MURDER,
@@ -544,7 +557,7 @@ public class SeedDataRepository {
                 locations,
                 timeline,
                 "S3"
-        );
+        ));
     }
 
     private CaseFile buildHarborSabotageCase(Difficulty difficulty) {
@@ -641,38 +654,38 @@ public class SeedDataRepository {
         List<Clue> clues;
         if (difficulty == Difficulty.EASY) {
             clues = new ArrayList<>(List.of(
-                    new Clue("C1", "Relay Jumper Wire", "A custom jumper bypassed safety cutoffs in the control panel.", "Control Tower", "S2", ClueImportance.HIGH, false, null),
-                    new Clue("C2", "Insurance Addendum", "A hidden clause profits from delay penalties after outages.", "Broker Office", "S2", ClueImportance.CRITICAL, false, null),
-                    new Clue("C3", "Fuel Depot Access Log", "A late badge swipe appears under borrowed credentials.", "Fuel Depot", "S3", ClueImportance.MEDIUM, false, null),
-                    new Clue("C4", "Route Override Memo", "A memo points to unauthorized routing experiments.", "Control Tower", "S4", ClueImportance.MEDIUM, false, null),
-                    new Clue("C5", "Valet Marina Ticket", "A marina ticket time conflicts with Roman's investor alibi.", "Dry Dock", "S2", ClueImportance.CRITICAL, false, null),
-                    new Clue("C6", "Signal Interference Tool", "A handheld scrambler is hidden behind broker manifests.", "Broker Office", "S2", ClueImportance.HIGH, false, null)
+                                        new Clue("C1", "Relay Jumper Wire", "A custom jumper bypassed safety cutoffs in the control panel.", LOCATION_CONTROL_TOWER, "S2", ClueImportance.HIGH, false, null),
+                                        new Clue("C2", "Insurance Addendum", "A hidden clause profits from delay penalties after outages.", LOCATION_BROKER_OFFICE, "S2", ClueImportance.CRITICAL, false, null),
+                                        new Clue("C3", "Fuel Depot Access Log", "A late badge swipe appears under borrowed credentials.", LOCATION_FUEL_DEPOT, "S3", ClueImportance.MEDIUM, false, null),
+                                        new Clue("C4", "Route Override Memo", "A memo points to unauthorized routing experiments.", LOCATION_CONTROL_TOWER, "S4", ClueImportance.MEDIUM, false, null),
+                                        new Clue("C5", "Valet Marina Ticket", "A marina ticket time conflicts with Roman's investor alibi.", LOCATION_DRY_DOCK, "S2", ClueImportance.CRITICAL, false, null),
+                                        new Clue("C6", "Signal Interference Tool", "A handheld scrambler is hidden behind broker manifests.", LOCATION_BROKER_OFFICE, "S2", ClueImportance.HIGH, false, null)
             ));
         } else {
             clues = new ArrayList<>(List.of(
-                    new Clue("C1", "Relay Jumper Wire", "A custom jumper bypassed safety cutoffs in the control panel.", "Control Tower", "S2", ClueImportance.HIGH, false, null),
-                    new Clue("C2", "Insurance Addendum", "A hidden clause profits from delay penalties after outages.", "Broker Office", "S2", ClueImportance.CRITICAL, false, "interview:S4"),
-                    new Clue("C3", "Fuel Depot Access Log", "A late badge swipe appears under borrowed credentials.", "Fuel Depot", "S3", ClueImportance.MEDIUM, true, null),
-                    new Clue("C4", "Route Override Memo", "A memo points to unauthorized routing experiments.", "Control Tower", "S4", ClueImportance.MEDIUM, true, null),
-                    new Clue("C5", "Damaged Hard Hat", "An engineer's hard hat is found near a sealed conduit.", "Dry Dock", "S1", ClueImportance.LOW, true, null),
-                    new Clue("C6", "Valet Marina Ticket", "A marina ticket time conflicts with Roman's investor alibi.", "Dry Dock", "S2", ClueImportance.CRITICAL, false, "clue:C1"),
-                    new Clue("C7", "Signal Interference Tool", "A handheld scrambler is hidden behind broker manifests.", "Broker Office", "S2", ClueImportance.HIGH, false, null),
-                    new Clue("C8", "Threat Message Printout", "A warning message pressures the harbor master to delay inspections.", "Control Tower", "S2", ClueImportance.HIGH, false, null)
+                                        new Clue("C1", "Relay Jumper Wire", "A custom jumper bypassed safety cutoffs in the control panel.", LOCATION_CONTROL_TOWER, "S2", ClueImportance.HIGH, false, null),
+                                        new Clue("C2", "Insurance Addendum", "A hidden clause profits from delay penalties after outages.", LOCATION_BROKER_OFFICE, "S2", ClueImportance.CRITICAL, false, UNLOCK_INTERVIEW_S4),
+                                        new Clue("C3", "Fuel Depot Access Log", "A late badge swipe appears under borrowed credentials.", LOCATION_FUEL_DEPOT, "S3", ClueImportance.MEDIUM, true, null),
+                                        new Clue("C4", "Route Override Memo", "A memo points to unauthorized routing experiments.", LOCATION_CONTROL_TOWER, "S4", ClueImportance.MEDIUM, true, null),
+                                        new Clue("C5", "Damaged Hard Hat", "An engineer's hard hat is found near a sealed conduit.", LOCATION_DRY_DOCK, "S1", ClueImportance.LOW, true, null),
+                                        new Clue("C6", "Valet Marina Ticket", "A marina ticket time conflicts with Roman's investor alibi.", LOCATION_DRY_DOCK, "S2", ClueImportance.CRITICAL, false, "clue:C1"),
+                                        new Clue("C7", "Signal Interference Tool", "A handheld scrambler is hidden behind broker manifests.", LOCATION_BROKER_OFFICE, "S2", ClueImportance.HIGH, false, null),
+                                        new Clue("C8", "Threat Message Printout", "A warning message pressures the harbor master to delay inspections.", LOCATION_CONTROL_TOWER, "S2", ClueImportance.HIGH, false, null)
             ));
 
             if (difficulty == Difficulty.HARD) {
                 clues.add(new Clue("C9", "Smuggler Dock Stamp", "An unofficial dock stamp links to off-manifest unloading.", "Container Yard", "S5", ClueImportance.MEDIUM, true, null));
-                clues.add(new Clue("C10", "Conduit Solvent Residue", "Residue matches the solvent used on sabotaged relay housings.", "Dry Dock", "S2", ClueImportance.HIGH, false, "interview:S1"));
+                                clues.add(new Clue("C10", "Conduit Solvent Residue", "Residue matches the solvent used on sabotaged relay housings.", LOCATION_DRY_DOCK, "S2", ClueImportance.HIGH, false, "interview:S1"));
             }
         }
 
         List<Location> locations = new ArrayList<>(List.of(
-                new Location("Control Tower", "Operations center with route displays and relay controls.", List.of("C1", "C4", "C8")),
-                new Location("Dry Dock", "Maintenance lanes beside inactive vessels.", List.of("C5", "C6")),
-                new Location("Broker Office", "Private office packed with contracts and manifests.", List.of("C2", "C7"))
+                                new Location(LOCATION_CONTROL_TOWER, "Operations center with route displays and relay controls.", List.of("C1", "C4", "C8")),
+                                new Location(LOCATION_DRY_DOCK, "Maintenance lanes beside inactive vessels.", List.of("C5", "C6")),
+                                new Location(LOCATION_BROKER_OFFICE, "Private office packed with contracts and manifests.", List.of("C2", "C7"))
         ));
         if (difficulty != Difficulty.EASY) {
-            locations.add(new Location("Fuel Depot", "Restricted zone with badge-secured entry.", List.of("C3")));
+                        locations.add(new Location(LOCATION_FUEL_DEPOT, "Restricted zone with badge-secured entry.", List.of("C3")));
         }
         if (difficulty == Difficulty.HARD) {
             locations.add(new Location("Container Yard", "Stacked cargo corridor with blind corners.", List.of("C9", "C10")));
@@ -691,7 +704,7 @@ public class SeedDataRepository {
             timeline.add(new TimelineEvent("21:16", "Unregistered vessel pings the outer channel briefly.", "S5"));
         }
 
-        return createCaseFile(
+        return createCaseFile(new CaseTemplateData(
                 "Sabotage at Blackwater Harbor",
                 "Marta Voss (Harbor Master)",
                 CrimeType.SABOTAGE,
@@ -701,10 +714,26 @@ public class SeedDataRepository {
                 locations,
                 timeline,
                 "S2"
-        );
+        ));
     }
 
-    private CaseFile createCaseFile(
+    private CaseFile createCaseFile(CaseTemplateData templateData) {
+                List<String> redHerrings = templateData.clues().stream().filter(Clue::isRedHerring).map(Clue::getId).toList();
+        return new CaseFile(new CaseFile.CaseData(
+                templateData.title(),
+                templateData.victim(),
+                templateData.crimeType(),
+                templateData.crimeLocation(),
+                templateData.suspects(),
+                templateData.clues(),
+                templateData.locations(),
+                templateData.timeline(),
+                templateData.trueCulpritId(),
+                redHerrings
+        ));
+    }
+
+    private record CaseTemplateData(
             String title,
             String victim,
             CrimeType crimeType,
@@ -715,18 +744,5 @@ public class SeedDataRepository {
             List<TimelineEvent> timeline,
             String trueCulpritId
     ) {
-        List<String> redHerrings = clues.stream().filter(Clue::isRedHerring).map(Clue::getId).toList();
-        return new CaseFile(
-                title,
-                victim,
-                crimeType,
-                crimeLocation,
-                suspects,
-                clues,
-                locations,
-                timeline,
-                trueCulpritId,
-                redHerrings
-        );
     }
 }
