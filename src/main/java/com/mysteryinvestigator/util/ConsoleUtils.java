@@ -5,6 +5,7 @@ import java.util.Scanner;
 /**
  * Console input and output helpers for robust CLI interactions.
  */
+@SuppressWarnings("java:S106")
 public class ConsoleUtils {
     private final Scanner scanner;
 
@@ -16,9 +17,21 @@ public class ConsoleUtils {
         System.out.println("------------------------------------------------------------");
     }
 
+    public void printLine(String value) {
+        System.out.println(value);
+    }
+
+    public void printBlankLine() {
+        System.out.println();
+    }
+
+    public void printFormatted(String format, Object... args) {
+        System.out.printf(format, args);
+    }
+
     public void printSectionHeader(String title) {
         printDivider();
-        System.out.println(title);
+        printLine(title);
         printDivider();
     }
 
@@ -30,12 +43,12 @@ public class ConsoleUtils {
             try {
                 int value = Integer.parseInt(input);
                 if (value < min || value > max) {
-                    System.out.println("Please enter a number between " + min + " and " + max + ".");
+                    printLine("Please enter a number between " + min + " and " + max + ".");
                     continue;
                 }
                 return value;
             } catch (NumberFormatException ex) {
-                System.out.println("Invalid input. Please enter a valid number.");
+                printLine("Invalid input. Please enter a valid number.");
             }
         }
     }
@@ -47,7 +60,7 @@ public class ConsoleUtils {
             if (!value.isEmpty()) {
                 return value;
             }
-            System.out.println("Input cannot be empty.");
+            printLine("Input cannot be empty.");
         }
     }
 

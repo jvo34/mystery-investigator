@@ -4,6 +4,7 @@ import com.mysteryinvestigator.game.GameState;
 import com.mysteryinvestigator.model.CaseFile;
 import com.mysteryinvestigator.model.Difficulty;
 import com.mysteryinvestigator.model.Suspect;
+import com.mysteryinvestigator.repository.SeedDataRepository;
 import com.mysteryinvestigator.service.AccusationResult;
 import com.mysteryinvestigator.service.AccusationService;
 import com.mysteryinvestigator.service.LocalCaseGenerator;
@@ -17,7 +18,10 @@ class AccusationServiceTest {
     @Test
     void correctAccusationReturnsSuccess() {
         LocalCaseGenerator generator = new LocalCaseGenerator();
-        CaseFile caseFile = generator.generateCase(Difficulty.NORMAL);
+        CaseFile caseFile = generator.generateTemplateCase(
+            Difficulty.NORMAL,
+            SeedDataRepository.TEMPLATE_GALLERY_THEFT
+        );
         GameState gameState = new GameState(caseFile, Difficulty.NORMAL);
         gameState.discoverClue("C1");
         gameState.discoverClue("C3");
@@ -33,7 +37,10 @@ class AccusationServiceTest {
     @Test
     void incorrectAccusationReturnsFailure() {
         LocalCaseGenerator generator = new LocalCaseGenerator();
-        CaseFile caseFile = generator.generateCase(Difficulty.NORMAL);
+        CaseFile caseFile = generator.generateTemplateCase(
+            Difficulty.NORMAL,
+            SeedDataRepository.TEMPLATE_GALLERY_THEFT
+        );
         GameState gameState = new GameState(caseFile, Difficulty.NORMAL);
 
         String wrongSuspectId = caseFile.getSuspects().stream()

@@ -18,7 +18,8 @@ The goal was to move beyond small algorithm exercises and build a complete, play
 
 ## Features
 
-- New case generation from local seed data (no API keys required)
+- Local case generation from multiple seed templates (no API keys required)
+- Procedural variation layer for title variants, shuffled interview flow, and dynamic red herrings
 - Difficulty modes:
   - Easy: fewer suspects, clearer evidence
   - Normal: balanced case with red herrings
@@ -33,8 +34,9 @@ The goal was to move beyond small algorithm exercises and build a complete, play
   - suspicion ranking
 - Deduction engine scoring based on motive, opportunity, clues, contradictions, and evasive responses
 - Accusation system with success/failure breakdown
-- Save snapshot to JSON-like output for future load support
-- Optional AI generator interface with local offline fallback
+- Full save and load support using JSON snapshots
+- AI case generator backed by an OpenAI-compatible chat endpoint with local fallback
+- AI generator includes one automatic regeneration retry when response payloads fail schema validation
 
 ## Tech Stack
 
@@ -49,12 +51,17 @@ The goal was to move beyond small algorithm exercises and build a complete, play
 - Java 17 or newer
 - Maven 3.9+
 
+Optional for AI-generated cases:
+- OPENAI_API_KEY
+- OPENAI_MODEL (optional, defaults to gpt-4o-mini)
+- OPENAI_API_URL (optional, defaults to https://api.openai.com/v1/chat/completions)
+
 ### Commands
 
 ```bash
 mvn test
 mvn compile
-mvn exec:java -Dexec.mainClass="com.mysteryinvestigator.Main"
+mvn exec:java
 ```
 
 If the Maven exec plugin is not configured in your environment, you can run directly:
@@ -97,6 +104,7 @@ src/main/java/com/mysteryinvestigator/
     CaseGenerator.java
     LocalCaseGenerator.java
     AiCaseGenerator.java
+    SaveGameService.java
     DeductionEngine.java
     InterviewService.java
     InvestigationService.java
@@ -113,22 +121,29 @@ src/main/java/com/mysteryinvestigator/
 ## Testing Notes
 
 Current automated tests cover:
-- Local case generation shape and difficulty scaling
+- Local template generation shape and difficulty scaling
+- Procedural variation behavior in hard mode
 - Deduction ranking behavior for strong culprit evidence
 - Accusation correctness and failure messaging
+- Save/load roundtrip state restoration and save-file listing
+- Main menu load flow with injected console/save seams
+- AI case generation retry behavior for invalid model payloads
+
+Current suite size: 12 tests.
 
 Test files:
 - src/test/java/com/mysteryinvestigator/LocalCaseGeneratorTest.java
 - src/test/java/com/mysteryinvestigator/DeductionEngineTest.java
 - src/test/java/com/mysteryinvestigator/AccusationServiceTest.java
+- src/test/java/com/mysteryinvestigator/game/GameEngineLoadFlowTest.java
+- src/test/java/com/mysteryinvestigator/service/AiCaseGeneratorTest.java
+- src/test/java/com/mysteryinvestigator/service/SaveGameServiceTest.java
 
 ## Future Improvements
 
-- Real AI-generated case content
-- Full save/load restore system
 - GUI version with JavaFX
 - More case themes and crime types
-- Procedural clue generation pipeline
+- Richer procedural clue generation pipeline
 - Timed investigation mode
 - Hint system
 - Multiple endings

@@ -15,38 +15,38 @@ public class MenuRenderer {
 
     public void renderTitle() {
         consoleUtils.printDivider();
-        System.out.println(TextFormatter.titleScreen());
+        consoleUtils.printLine(TextFormatter.titleScreen());
         consoleUtils.printDivider();
     }
 
     public void renderMainMenu() {
         consoleUtils.printSectionHeader("Main Menu");
-        System.out.println("1. Start new case");
-        System.out.println("2. Load case (future improvement)");
-        System.out.println("3. Quit");
+        consoleUtils.printLine("1. Start new case");
+        consoleUtils.printLine("2. Load saved case");
+        consoleUtils.printLine("3. Quit");
     }
 
     public void renderGeneratorMenu() {
         consoleUtils.printSectionHeader("Case Source");
-        System.out.println("1. Local seed generator (offline)");
-        System.out.println("2. AI case generator (placeholder)");
+        consoleUtils.printLine("1. Local seed generator (offline)");
+        consoleUtils.printLine("2. AI case generator (requires OPENAI_API_KEY)");
     }
 
     public void renderDifficultyMenu() {
         consoleUtils.printSectionHeader("Select Difficulty");
-        System.out.println("1. Easy   - fewer suspects, clearer clues");
-        System.out.println("2. Normal - balanced clues with red herrings");
-        System.out.println("3. Hard   - more suspects and misleading evidence");
+        consoleUtils.printLine("1. Easy   - fewer suspects, clearer clues");
+        consoleUtils.printLine("2. Normal - balanced clues with red herrings");
+        consoleUtils.printLine("3. Hard   - more suspects and misleading evidence");
     }
 
     public void renderCaseMenu() {
         consoleUtils.printSectionHeader("Investigation Menu");
-        System.out.println("1. Review case file");
-        System.out.println("2. Investigate location");
-        System.out.println("3. Interview suspect");
-        System.out.println("4. Open evidence notebook");
-        System.out.println("5. Make accusation");
-        System.out.println("6. Save case");
-        System.out.println("7. Quit to main menu");
+        consoleUtils.printLine("1. Review case file");
+        consoleUtils.printLine("2. Investigate location");
+        consoleUtils.printLine("3. Interview suspect");
+        consoleUtils.printLine("4. Open evidence notebook");
+        consoleUtils.printLine("5. Make accusation");
+        consoleUtils.printLine("6. Save case");
+        consoleUtils.printLine("7. Quit to main menu");
     }
 }

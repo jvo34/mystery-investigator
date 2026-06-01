@@ -4,6 +4,7 @@ import com.mysteryinvestigator.game.GameState;
 import com.mysteryinvestigator.model.CaseFile;
 import com.mysteryinvestigator.model.Difficulty;
 import com.mysteryinvestigator.model.Suspect;
+import com.mysteryinvestigator.repository.SeedDataRepository;
 import com.mysteryinvestigator.service.DeductionEngine;
 import com.mysteryinvestigator.service.LocalCaseGenerator;
 import org.junit.jupiter.api.Test;
@@ -19,7 +20,10 @@ class DeductionEngineTest {
     @Test
     void culpritRanksHighestWhenEvidenceAndContradictionsAccumulate() {
         LocalCaseGenerator generator = new LocalCaseGenerator();
-        CaseFile caseFile = generator.generateCase(Difficulty.NORMAL);
+        CaseFile caseFile = generator.generateTemplateCase(
+            Difficulty.NORMAL,
+            SeedDataRepository.TEMPLATE_GALLERY_THEFT
+        );
         GameState gameState = new GameState(caseFile, Difficulty.NORMAL);
 
         gameState.discoverClue("C1");

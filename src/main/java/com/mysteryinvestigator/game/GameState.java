@@ -92,6 +92,10 @@ public class GameState {
         return contradictionCounts.getOrDefault(suspectId, 0);
     }
 
+    public Map<String, Integer> getContradictionCounts() {
+        return Map.copyOf(contradictionCounts);
+    }
+
     public void incrementEvasiveCount(String suspectId) {
         evasiveCounts.merge(suspectId, 1, Integer::sum);
     }
@@ -100,9 +104,17 @@ public class GameState {
         return evasiveCounts.getOrDefault(suspectId, 0);
     }
 
+    public Map<String, Integer> getEvasiveCounts() {
+        return Map.copyOf(evasiveCounts);
+    }
+
     public boolean registerScoredInterviewAction(String suspectId, String clueId) {
         String token = suspectId + "|" + (clueId == null ? "NONE" : clueId);
         return scoredInterviewActions.add(token);
+    }
+
+    public Set<String> getScoredInterviewActions() {
+        return Set.copyOf(scoredInterviewActions);
     }
 
     public int getActionsTaken() {
@@ -113,11 +125,64 @@ public class GameState {
         actionsTaken++;
     }
 
+    public void setActionsTaken(int actionsTaken) {
+        this.actionsTaken = Math.max(0, actionsTaken);
+    }
+
     public boolean isSolved() {
         return solved;
     }
 
     public void setSolved(boolean solved) {
         this.solved = solved;
+    }
+
+    public void restoreProgress(
+            Set<String> discoveredClueIds,
+            Map<String, List<String>> interviewNotes,
+            Set<String> interviewedSuspectIds,
+            Map<String, Integer> contradictionCounts,
+            Map<String, Integer> evasiveCounts,
+            Set<String> scoredInterviewActions,
+            int actionsTaken,
+            boolean solved
+    ) {
+        this.discoveredClueIds.clear();
+        if (discoveredClueIds != null) {
+            this.discoveredClueIds.addAll(discoveredClueIds);
+        }
+
+        this.interviewNotes.clear();
+        if (interviewNotes != null) {
+            for (Map.Entry<String, List<String>> entry : interviewNotes.entrySet()) {
+                if (entry.getKey() == null || entry.getValue() == null) {
+                    continue;
+                }
+                this.interviewNotes.put(entry.getKey(), new ArrayList<>(entry.getValue()));
+            }
+        }
+
+        this.interviewedSuspectIds.clear();
+        if (interviewedSuspectIds != null) {
+            this.interviewedSuspectIds.addAll(interviewedSuspectIds);
+        }
+
+        this.contradictionCounts.clear();
+        if (contradictionCounts != null) {
+            this.contradictionCounts.putAll(contradictionCounts);
+        }
+
+        this.evasiveCounts.clear();
+        if (evasiveCounts != null) {
+            this.evasiveCounts.putAll(evasiveCounts);
+        }
+
+        this.scoredInterviewActions.clear();
+        if (scoredInterviewActions != null) {
+            this.scoredInterviewActions.addAll(scoredInterviewActions);
+        }
+
+        setActionsTaken(actionsTaken);
+        setSolved(solved);
     }
 }

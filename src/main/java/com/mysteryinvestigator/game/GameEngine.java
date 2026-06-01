@@ -15,15 +15,12 @@ import com.mysteryinvestigator.service.InterviewService;
 import com.mysteryinvestigator.service.InvestigationResult;
 import com.mysteryinvestigator.service.InvestigationService;
 import com.mysteryinvestigator.service.LocalCaseGenerator;
+import com.mysteryinvestigator.service.SaveGameService;
 import com.mysteryinvestigator.util.ConsoleUtils;
 import com.mysteryinvestigator.util.TextFormatter;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -40,11 +37,20 @@ public class GameEngine {
     private final InterviewService interviewService;
     private final InvestigationService investigationService;
     private final AccusationService accusationService;
+    private final SaveGameService saveGameService;
 
     private GameState gameState;
+    private String activeGeneratorName;
 
     public GameEngine() {
-        this.consoleUtils = new ConsoleUtils();
+        this(new ConsoleUtils(), new SaveGameService());
+    }
+
+    GameEngine(
+            ConsoleUtils consoleUtils,
+            SaveGameService saveGameService
+    ) {
+        this.consoleUtils = consoleUtils;
         this.menuRenderer = new MenuRenderer(consoleUtils);
         this.localCaseGenerator = new LocalCaseGenerator();
         this.aiCaseGenerator = new AiCaseGenerator();
@@ -52,6 +58,8 @@ public class GameEngine {
         this.interviewService = new InterviewService();
         this.investigationService = new InvestigationService();
         this.accusationService = new AccusationService();
+        this.saveGameService = saveGameService;
+        this.activeGeneratorName = "";
     }
 
     public void run() {
@@ -63,19 +71,16 @@ public class GameEngine {
 
             switch (choice) {
                 case 1 -> startNewCase();
-                case 2 -> {
-                    consoleUtils.printSectionHeader("Load Case");
-                    System.out.println("Load functionality is planned. Save files are created for future support.");
-                    consoleUtils.waitForEnter();
-                }
+                case 2 -> loadCaseFromDisk();
                 case 3 -> running = false;
                 default -> {
+                    // Choice is range-validated by promptForInt.
                 }
             }
         }
 
         consoleUtils.printSectionHeader("Session Ended");
-        System.out.println("Thanks for playing Mystery Investigator.");
+        consoleUtils.printLine("Thanks for playing Mystery Investigator.");
     }
 
     private void startNewCase() {
@@ -86,28 +91,83 @@ public class GameEngine {
         int difficultyChoice = consoleUtils.promptForInt("Choose difficulty: ", 1, 3);
         Difficulty difficulty = Difficulty.fromMenuChoice(difficultyChoice);
 
-        CaseGenerator selectedGenerator = generatorChoice == 2 ? aiCaseGenerator : localCaseGenerator;
         CaseFile caseFile;
-        try {
-            caseFile = selectedGenerator.generateCase(difficulty);
-        } catch (UnsupportedOperationException ex) {
-            consoleUtils.printSectionHeader("AI Generator Unavailable");
-            System.out.println(ex.getMessage());
-            System.out.println("Falling back to local case generation.");
+        if (generatorChoice == 2) {
+            try {
+                caseFile = aiCaseGenerator.generateCase(difficulty);
+                activeGeneratorName = aiCaseGenerator.getGeneratorName();
+            } catch (RuntimeException ex) {
+                consoleUtils.printSectionHeader("AI Generator Unavailable");
+                consoleUtils.printLine(ex.getMessage());
+                consoleUtils.printLine("Falling back to local case generation.");
+                caseFile = localCaseGenerator.generateCase(difficulty);
+                activeGeneratorName = localCaseGenerator.getGeneratorName();
+            }
+        } else {
             caseFile = localCaseGenerator.generateCase(difficulty);
+            activeGeneratorName = localCaseGenerator.getGeneratorName();
         }
 
         gameState = new GameState(caseFile, difficulty);
         deductionEngine.calculateSuspicionScores(gameState);
 
         consoleUtils.printSectionHeader("Case Assigned");
-        System.out.println("You are assigned to: " + caseFile.getTitle());
-        System.out.println("Victim: " + caseFile.getVictim());
-        System.out.println("Known suspects: " + caseFile.getSuspects().size());
-        System.out.println("Investigable locations: " + caseFile.getLocations().size());
+        consoleUtils.printLine("You are assigned to: " + caseFile.getTitle());
+        consoleUtils.printLine("Victim: " + caseFile.getVictim());
+        consoleUtils.printLine("Known suspects: " + caseFile.getSuspects().size());
+        consoleUtils.printLine("Investigable locations: " + caseFile.getLocations().size());
         consoleUtils.waitForEnter();
 
         runInvestigationLoop();
+    }
+
+    private void loadCaseFromDisk() {
+        consoleUtils.printSectionHeader("Load Case");
+
+        List<Path> saveFiles;
+        try {
+            saveFiles = saveGameService.listSaveFiles();
+        } catch (IOException ex) {
+            consoleUtils.printLine("Unable to list save files: " + ex.getMessage());
+            consoleUtils.waitForEnter();
+            return;
+        }
+
+        if (saveFiles.isEmpty()) {
+            consoleUtils.printLine("No save files found in the saves directory.");
+            consoleUtils.waitForEnter();
+            return;
+        }
+
+        for (int i = 0; i < saveFiles.size(); i++) {
+            consoleUtils.printLine((i + 1) + ". " + saveFiles.get(i).getFileName());
+        }
+        consoleUtils.printLine("0. Cancel");
+
+        int choice = consoleUtils.promptForInt("Select save file: ", 0, saveFiles.size());
+        if (choice == 0) {
+            return;
+        }
+
+        Path selectedSave = saveFiles.get(choice - 1);
+        try {
+            SaveGameService.LoadedGame loadedGame = saveGameService.loadGame(selectedSave);
+            this.gameState = loadedGame.getGameState();
+            this.activeGeneratorName = loadedGame.getGeneratorName() == null
+                    ? "Loaded Save"
+                    : loadedGame.getGeneratorName();
+
+            deductionEngine.calculateSuspicionScores(gameState);
+
+            consoleUtils.printLine("Loaded case: " + gameState.getCaseFile().getTitle());
+            consoleUtils.printLine("Saved at: " + loadedGame.getSavedAt());
+            consoleUtils.printLine("Actions taken: " + gameState.getActionsTaken());
+            consoleUtils.waitForEnter();
+            runInvestigationLoop();
+        } catch (IOException | IllegalArgumentException ex) {
+            consoleUtils.printLine("Unable to load save file: " + ex.getMessage());
+            consoleUtils.waitForEnter();
+        }
     }
 
     private void runInvestigationLoop() {
@@ -127,6 +187,7 @@ public class GameEngine {
                 case 6 -> saveCaseSnapshot();
                 case 7 -> investigating = false;
                 default -> {
+                    // Choice is range-validated by promptForInt.
                 }
             }
 
@@ -138,18 +199,18 @@ public class GameEngine {
 
     private void reviewCaseFile() {
         consoleUtils.printSectionHeader("Case File");
-        System.out.println(TextFormatter.formatCaseSummary(gameState.getCaseFile(), gameState.getDifficulty()));
-        System.out.println();
-        System.out.println("Discovered clues: " + gameState.getDiscoveredClueIds().size()
+        consoleUtils.printLine(TextFormatter.formatCaseSummary(gameState.getCaseFile(), gameState.getDifficulty()));
+        consoleUtils.printBlankLine();
+        consoleUtils.printLine("Discovered clues: " + gameState.getDiscoveredClueIds().size()
                 + "/" + gameState.getCaseFile().getClues().size());
-        System.out.println("Interviews completed: " + gameState.getInterviewedSuspectIds().size()
+        consoleUtils.printLine("Interviews completed: " + gameState.getInterviewedSuspectIds().size()
                 + "/" + gameState.getCaseFile().getSuspects().size());
     }
 
     private void investigateLocation() {
         List<Location> locations = gameState.getCaseFile().getLocations();
         consoleUtils.printSectionHeader("Investigate Location");
-        System.out.println(TextFormatter.formatLocationChoices(locations));
+        consoleUtils.printLine(TextFormatter.formatLocationChoices(locations));
 
         int choice = consoleUtils.promptForInt("Choose location: ", 1, locations.size());
         Location selectedLocation = locations.get(choice - 1);
@@ -157,7 +218,7 @@ public class GameEngine {
         InvestigationResult result = investigationService.investigateLocation(gameState, selectedLocation.getName());
         gameState.incrementActionsTaken();
 
-        System.out.println(TextFormatter.formatInvestigationResult(result));
+        consoleUtils.printLine(TextFormatter.formatInvestigationResult(result));
     }
 
     private void interviewSuspect() {
@@ -166,7 +227,7 @@ public class GameEngine {
 
         for (int index = 0; index < suspects.size(); index++) {
             Suspect suspect = suspects.get(index);
-            System.out.printf("%d. %s (%s) - Suspicion %.1f/100%n",
+            consoleUtils.printFormatted("%d. %s (%s) - Suspicion %.1f/100%n",
                     index + 1,
                     suspect.getName(),
                     suspect.getOccupation(),
@@ -181,7 +242,7 @@ public class GameEngine {
         Interview interview = interviewService.conductInterview(gameState, selectedSuspect.getId(), confrontedClueId);
         gameState.incrementActionsTaken();
 
-        System.out.println(TextFormatter.formatInterview(selectedSuspect, interview));
+        consoleUtils.printLine(TextFormatter.formatInterview(selectedSuspect, interview));
     }
 
     private String chooseOptionalClueForConfrontation() {
@@ -196,10 +257,10 @@ public class GameEngine {
         }
 
         consoleUtils.printSectionHeader("Confront With Clue");
-        System.out.println("0. Do not confront with a clue");
+        consoleUtils.printLine("0. Do not confront with a clue");
         for (int index = 0; index < discoveredClues.size(); index++) {
             Clue clue = discoveredClues.get(index);
-            System.out.println((index + 1) + ". " + clue.getId() + " - " + clue.getName());
+            consoleUtils.printLine((index + 1) + ". " + clue.getId() + " - " + clue.getName());
         }
 
         int clueChoice = consoleUtils.promptForInt("Select clue option: ", 0, discoveredClues.size());
@@ -212,7 +273,7 @@ public class GameEngine {
     private void openEvidenceNotebook() {
         consoleUtils.printSectionHeader("Evidence Notebook");
         List<Suspect> rankedSuspects = deductionEngine.rankSuspects(gameState);
-        System.out.println(TextFormatter.formatNotebook(gameState, rankedSuspects));
+        consoleUtils.printLine(TextFormatter.formatNotebook(gameState, rankedSuspects));
     }
 
     private boolean handleAccusation() {
@@ -221,7 +282,7 @@ public class GameEngine {
 
         for (int index = 0; index < suspects.size(); index++) {
             Suspect suspect = suspects.get(index);
-            System.out.println((index + 1) + ". " + suspect.getName());
+            consoleUtils.printLine((index + 1) + ". " + suspect.getName());
         }
 
         int choice = consoleUtils.promptForInt("Choose suspect to accuse: ", 1, suspects.size());
@@ -229,12 +290,12 @@ public class GameEngine {
 
         AccusationResult result = accusationService.makeAccusation(gameState, accused.getId());
         consoleUtils.printSectionHeader("Accusation Result");
-        System.out.println(result.getOutcomeMessage());
-        System.out.println(result.getCaseBreakdown());
+        consoleUtils.printLine(result.getOutcomeMessage());
+        consoleUtils.printLine(result.getCaseBreakdown());
 
         if (result.isCorrect()) {
             gameState.setSolved(true);
-            System.out.println("Case status: SOLVED");
+            consoleUtils.printLine("Case status: SOLVED");
             return false;
         }
 
@@ -248,7 +309,7 @@ public class GameEngine {
             String culpritName = gameState.getCaseFile().findSuspectById(gameState.getCaseFile().getTrueCulpritId())
                     .map(Suspect::getName)
                     .orElse("Unknown");
-            System.out.println("Case closed without conviction. True culprit: " + culpritName);
+            consoleUtils.printLine("Case closed without conviction. True culprit: " + culpritName);
             return false;
         }
 
@@ -259,57 +320,14 @@ public class GameEngine {
         consoleUtils.printSectionHeader("Save Case");
 
         try {
-            Path savesDirectory = Path.of("saves");
-            Files.createDirectories(savesDirectory);
+            String generatorName = activeGeneratorName == null || activeGeneratorName.isBlank()
+                    ? "Unknown Generator"
+                    : activeGeneratorName;
+            Path savePath = saveGameService.saveGame(gameState, generatorName);
 
-            String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
-            Path savePath = savesDirectory.resolve("case-save-" + timestamp + ".json");
-
-            String payload = buildSavePayload();
-            Files.writeString(savePath, payload, StandardCharsets.UTF_8);
-
-            System.out.println("Case snapshot saved to: " + savePath);
-            System.out.println("Load support is planned in a future update.");
+            consoleUtils.printLine("Case snapshot saved to: " + savePath);
         } catch (IOException ex) {
-            System.out.println("Unable to save case snapshot: " + ex.getMessage());
+            consoleUtils.printLine("Unable to save case snapshot: " + ex.getMessage());
         }
-    }
-
-    private String buildSavePayload() {
-        String title = escapeJson(gameState.getCaseFile().getTitle());
-        String difficulty = gameState.getDifficulty().name();
-        String timestamp = LocalDateTime.now().toString();
-
-        String discoveredClues = gameState.getDiscoveredClueIds().stream()
-                .map(this::jsonString)
-                .reduce((left, right) -> left + ", " + right)
-                .orElse("");
-
-        String interviewedSuspects = gameState.getInterviewedSuspectIds().stream()
-                .map(this::jsonString)
-                .reduce((left, right) -> left + ", " + right)
-                .orElse("");
-
-        return "{" + System.lineSeparator()
-                + "  \"caseTitle\": \"" + title + "\"," + System.lineSeparator()
-                + "  \"difficulty\": \"" + difficulty + "\"," + System.lineSeparator()
-                + "  \"timestamp\": \"" + escapeJson(timestamp) + "\"," + System.lineSeparator()
-                + "  \"actionsTaken\": " + gameState.getActionsTaken() + "," + System.lineSeparator()
-                + "  \"discoveredClues\": [" + discoveredClues + "]," + System.lineSeparator()
-                + "  \"interviewedSuspects\": [" + interviewedSuspects + "]" + System.lineSeparator()
-                + "}" + System.lineSeparator();
-    }
-
-    private String jsonString(String value) {
-        return "\"" + escapeJson(value) + "\"";
-    }
-
-    private String escapeJson(String value) {
-        return value
-                .replace("\\", "\\\\")
-                .replace("\"", "\\\"")
-                .replace("\n", "\\n")
-                .replace("\r", "\\r")
-                .replace("\t", "\\t");
     }
 }
